@@ -246,7 +246,9 @@
     <Compile Include="DAL\Repositories\SettingsRepository.cs" />
     <Compile Include="DAL\Repositories\UserRepository.cs" />
     <Compile Include="Security\AuditService.cs" />
-    <Compile Include="Security\BaseAuthenticatedPage.cs" />
+    <Compile Include="Security\BaseAuthenticatedPage.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
     <Compile Include="Security\PasswordHasher.cs" />
     <Compile Include="Default.aspx.cs">
       <DependentUpon>Default.aspx</DependentUpon>
