@@ -50,15 +50,13 @@ namespace Netra.Security
             if (!allowed)
             {
                 AuditService.Log(CurrentUserId, "UNAUTHORIZED_ACCESS", Page.GetType().BaseType?.Name ?? "Page", $"Access denied for role '{CurrentUserRole}'", Request);
-                Response.Redirect("~/Default.aspx?error=forbidden", false);
-                Context.ApplicationInstance.CompleteRequest();
+                Response.Redirect("~/Default.aspx?error=forbidden", true);
             }
         }
 
         private void RedirectToLogin()
         {
-            Response.Redirect("~/Login.aspx", false);
-            Context.ApplicationInstance.CompleteRequest();
+            Response.Redirect("~/Login.aspx", true);
         }
     }
 }

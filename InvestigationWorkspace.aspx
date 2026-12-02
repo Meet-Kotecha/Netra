@@ -1,4 +1,4 @@
-<%@ Page Title="Investigation Workspace" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="InvestigationWorkspace.aspx.cs" Inherits="Netra.InvestigationWorkspace" %>
+﻿<%@ Page Title="Investigation Workspace" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="InvestigationWorkspace.aspx.cs" Inherits="Netra.InvestigationWorkspace" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />

@@ -1,4 +1,4 @@
-<%@ Page Title="Appearance Settings" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="AppearanceSettings.aspx.cs" Inherits="Netra.AppearanceSettings" %>
+﻿<%@ Page Title="Appearance Settings" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="AppearanceSettings.aspx.cs" Inherits="Netra.AppearanceSettings" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <style>

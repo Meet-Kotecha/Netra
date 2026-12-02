@@ -1,4 +1,4 @@
-<%@ Page Title="AI Intelligence Assistant" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="AIAssistant.aspx.cs" Inherits="Netra.AIAssistant" %>
+﻿<%@ Page Title="AI Intelligence Assistant" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="AIAssistant.aspx.cs" Inherits="Netra.AIAssistant" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <style>

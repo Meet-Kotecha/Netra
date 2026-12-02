@@ -1,4 +1,4 @@
-<%@ Page Title="Crime Cases" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="CrimeCases.aspx.cs" Inherits="Netra.CrimeCases" %>
+﻿<%@ Page Title="Crime Cases" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="CrimeCases.aspx.cs" Inherits="Netra.CrimeCases" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <style>

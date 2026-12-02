@@ -1,4 +1,4 @@
-namespace Netra.DAL.Models
+﻿namespace Netra.DAL.Models
 {
     public class CaseStatus
     {

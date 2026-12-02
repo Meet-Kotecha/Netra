@@ -1,4 +1,4 @@
-<%@ Page Title="Risk & Anomaly Analysis" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="RiskAnalysis.aspx.cs" Inherits="Netra.RiskAnalysis" %>
+﻿<%@ Page Title="Risk & Anomaly Analysis" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="RiskAnalysis.aspx.cs" Inherits="Netra.RiskAnalysis" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <style>

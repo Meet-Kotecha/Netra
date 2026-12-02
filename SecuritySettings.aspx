@@ -1,4 +1,4 @@
-<%@ Page Title="Security Settings" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="SecuritySettings.aspx.cs" Inherits="Netra.SecuritySettings" %>
+﻿<%@ Page Title="Security Settings" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="SecuritySettings.aspx.cs" Inherits="Netra.SecuritySettings" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <style>

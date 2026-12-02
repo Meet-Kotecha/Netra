@@ -1,4 +1,4 @@
-<%@ Page Title="Notification Settings" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="NotificationSettings.aspx.cs" Inherits="Netra.NotificationSettings" %>
+﻿<%@ Page Title="Notification Settings" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="NotificationSettings.aspx.cs" Inherits="Netra.NotificationSettings" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <style>

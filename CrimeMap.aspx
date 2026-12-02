@@ -1,4 +1,4 @@
-<%@ Page Title="Crime Intelligence Map" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="CrimeMap.aspx.cs" Inherits="Netra.CrimeMap" %>
+﻿<%@ Page Title="Crime Intelligence Map" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="CrimeMap.aspx.cs" Inherits="Netra.CrimeMap" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />

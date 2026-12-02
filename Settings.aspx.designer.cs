@@ -1,4 +1,4 @@
-namespace Netra
+﻿namespace Netra
 {
     public partial class Settings
     {

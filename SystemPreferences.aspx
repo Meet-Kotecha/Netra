@@ -1,4 +1,4 @@
-<%@ Page Title="System Preferences" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="SystemPreferences.aspx.cs" Inherits="Netra.SystemPreferences" %>
+﻿<%@ Page Title="System Preferences" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="SystemPreferences.aspx.cs" Inherits="Netra.SystemPreferences" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <style>
