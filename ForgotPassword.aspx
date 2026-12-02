@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="ForgotPassword.aspx.cs" Inherits="Netra.ForgotPassword" %>
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="ForgotPassword.aspx.cs" Inherits="Netra.ForgotPassword" %>
 
 <!DOCTYPE html>
 
@@ -17,12 +17,12 @@
 
         body {
             background-color: #080e18;
-            height: 100vh;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            overflow: hidden;
+            padding: 20px;
         }
 
         .card-container {
@@ -30,7 +30,7 @@
             border: 1px solid #1e293b;
             border-top: 1px solid #06b6d4;
             border-radius: 8px;
-            width: 380px;
+            width: 400px;
             padding: 35px 30px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
             text-align: center;
@@ -64,7 +64,7 @@
             letter-spacing: 1px;
             text-transform: uppercase;
             line-height: 1.3;
-            margin-bottom: 30px;
+            margin-bottom: 24px;
         }
 
         .section-title {
@@ -80,12 +80,12 @@
             font-size: 0.78rem;
             text-align: left;
             line-height: 1.45;
-            margin-bottom: 24px;
+            margin-bottom: 20px;
         }
 
         .form-group {
             text-align: left;
-            margin-bottom: 22px;
+            margin-bottom: 16px;
         }
 
         .form-label {
@@ -148,7 +148,7 @@
 
         .divider {
             border-top: 1px solid #1e293b;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
 
         .back-row {
@@ -180,11 +180,12 @@
             margin-bottom: 15px;
             display: block;
             text-align: left;
-            line-height: 1.4;
+            line-height: 1.45;
+            word-break: break-word;
         }
 
         .footer-badge {
-            margin-top: 40px;
+            margin-top: 28px;
             color: #64748b;
             font-size: 0.68rem;
             font-weight: 700;
@@ -196,7 +197,6 @@
 <body>
     <form id="form1" runat="server">
         <div class="card-container">
-            <!-- Icon & Branding -->
             <div class="icon-box">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
@@ -206,33 +206,46 @@
             <div class="brand-title">NETRA</div>
             <div class="brand-subtitle">NEURAL THREAT INTELLIGENCE &<br />RESPONSE ANALYTICS</div>
 
-            <!-- Header Text -->
-            <div class="section-title">Forgot Password?</div>
-            <div class="section-desc">Enter your registered admin email address to receive direct login access.</div>
+            <div class="section-title">Password Recovery</div>
+            <div class="section-desc">Enter your registered email address to request a secure one-time recovery token.</div>
 
-            <!-- Email Input -->
             <div class="form-group">
                 <label class="form-label">EMAIL ADDRESS</label>
                 <div class="input-wrapper">
                     <span class="input-icon">✉</span>
                     <asp:TextBox ID="txtEmail" runat="server" TextMode="Email" CssClass="form-input" Placeholder="Enter your registered email" />
                 </div>
-                <asp:RequiredFieldValidator ID="rfvEmail" runat="server" ControlToValidate="txtEmail"
+                <asp:RequiredFieldValidator ID="rfvEmail" runat="server" ControlToValidate="txtEmail" ValidationGroup="RequestToken"
                     ErrorMessage="Email address is required." CssClass="val-error" Display="Dynamic" />
-                <asp:RegularExpressionValidator ID="revEmail" runat="server" ControlToValidate="txtEmail"
-                    ValidationExpression="^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$"
+                <asp:RegularExpressionValidator ID="revEmail" runat="server" ControlToValidate="txtEmail" ValidationGroup="RequestToken"
+                    ValidationExpression="^[\w-\.]+@([\w-]+\.)+[\w-]{2,8}$"
                     ErrorMessage="Enter a valid email address." CssClass="val-error" Display="Dynamic" />
             </div>
 
-            <!-- Status Label -->
+            <asp:Panel ID="pnlCompleteReset" runat="server" Visible="false">
+                <div class="form-group">
+                    <label class="form-label">RESET TOKEN</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🔑</span>
+                        <asp:TextBox ID="txtResetToken" runat="server" CssClass="form-input" Placeholder="Paste reset token" />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">NEW PASSWORD</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🔒</span>
+                        <asp:TextBox ID="txtNewPassword" runat="server" TextMode="Password" CssClass="form-input" Placeholder="Minimum 6 characters" />
+                    </div>
+                </div>
+                <asp:Button ID="btnConfirmReset" runat="server" Text="UPDATE PASSWORD" CssClass="btn-reset" CausesValidation="false" OnClick="btnConfirmReset_Click" />
+            </asp:Panel>
+
             <asp:Label ID="lblStatus" runat="server" CssClass="status-msg"></asp:Label>
 
-            <!-- Submit Button -->
-            <asp:Button ID="btnReset" runat="server" Text="SEND RESET LINK" CssClass="btn-reset" OnClick="btnReset_Click" />
+            <asp:Button ID="btnReset" runat="server" Text="GENERATE RESET TOKEN" ValidationGroup="RequestToken" CssClass="btn-reset" OnClick="btnReset_Click" />
 
             <div class="divider"></div>
 
-            <!-- Back link -->
             <div class="back-row">
                 Remember your password? <a href="Login.aspx" class="back-link">BACK TO SIGN IN</a>
             </div>
