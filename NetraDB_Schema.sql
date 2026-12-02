@@ -1,4 +1,4 @@
-﻿-- ============================================================================
+-- ============================================================================
 -- NETRA Platform Database Schema Script
 -- Target Database: SQL Server 2016+ / MSSQLLocalDB
 -- Author: Meet
@@ -51,6 +51,8 @@ CREATE TABLE [Users] (
     TwoFactorEnabled BIT DEFAULT 1,
     TwoFactorMethod NVARCHAR(50) DEFAULT 'Authenticator App',
     LastPasswordChangeDate DATETIME DEFAULT GETDATE(),
+    ResetToken NVARCHAR(128) NULL,
+    ResetTokenExpiry DATETIME NULL,
     CreatedAt DATETIME DEFAULT GETDATE()
 );
 
@@ -84,6 +86,8 @@ CREATE TABLE [CrimeCases] (
     StatusID INT NOT NULL FOREIGN KEY REFERENCES [CaseStatuses](StatusID),
     District NVARCHAR(100) DEFAULT 'Bengaluru Urban',
     LocationSector NVARCHAR(150) NULL,
+    Latitude DECIMAL(9,6) NULL,
+    Longitude DECIMAL(9,6) NULL,
     IncidentDate DATETIME NOT NULL,
     AssignedOfficerID INT NULL FOREIGN KEY REFERENCES [Users](UserID),
     CreatedAt DATETIME DEFAULT GETDATE(),
@@ -220,8 +224,10 @@ INSERT INTO [Roles] (RoleName, Description) VALUES
 ('Intelligence Analyst', 'Standard operative access for crime analysis and case work'),
 ('Investigating Officer', 'Field level investigation and case updating rights');
 
+-- PasswordHash uses PBKDF2-SHA256 (100,000 iterations, 16-byte salt, 32-byte key).
+-- Legacy unsalted SHA-256 hashes are automatically upgraded to PBKDF2 on first successful login.
 INSERT INTO [Users] (FullName, Email, PasswordHash, RoleID, Department, ProfilePicturePath) VALUES
-('Alex Silva', 'analyst@netra.gov', '8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918', 2, 'Crime Intelligence Unit', 'Images/Digvijay.jpeg');
+('Meet Kotecha', 'mkotecha581@rku.ac.in', 'PBKDF2$SHA256$100000$cLL0BdCYwkHrq4b6zW2lOg==$q6G/ExdJSFfZppaKSZDKfNJyUYEG3DkV1dtB8/ow5N0=', 1, 'Crime Intelligence Unit', 'Images/Digvijay.jpeg');
 
 INSERT INTO [CaseStatuses] (StatusName) VALUES 
 ('Active Investigation'), ('Under Review'), ('Closed'), ('Pending Ingestion');
@@ -230,12 +236,11 @@ INSERT INTO [UserPreferences] (UserID) VALUES (1);
 INSERT INTO [NotificationPreferences] (UserID) VALUES (1);
 
 INSERT INTO [UserSessions] (UserID, DeviceName, Location, IPAddress, LastActive, IsCurrentSession, IsActive) VALUES
-(1, 'Windows Desktop', 'Bengaluru', '192.168.1.45', GETDATE(), 1, 1),
-(1, 'Chrome Browser', 'Bengaluru', '192.168.1.102', DATEADD(HOUR, -2, GETDATE()), 0, 1);
+(1, 'Windows Desktop', 'Bengaluru', '127.0.0.1', GETDATE(), 1, 1);
 
-INSERT INTO [CrimeCases] (CaseNumber, Title, Description, CrimeType, Severity, StatusID, IncidentDate, AssignedOfficerID) VALUES
-('NX-2049', 'Anomalous Network Traffic Detected', 'Suspicious outbound data transfers flagged from Sector 4 server cluster.', 'Cybercrime', 'Critical', 1, GETDATE(), 1),
-('CASE-892-A', 'Vehicle Theft Surge', 'Pattern of organized vehicle break-ins along Downtown area.', 'Vehicle Theft', 'High', 1, DATEADD(DAY, -2, GETDATE()), 1);
+INSERT INTO [CrimeCases] (CaseNumber, Title, Description, CrimeType, Severity, StatusID, Latitude, Longitude, IncidentDate, AssignedOfficerID) VALUES
+('NX-2049', 'Anomalous Network Traffic Detected', 'Suspicious outbound data transfers flagged from Sector 4 server cluster.', 'Cybercrime', 'Critical', 1, 12.9716, 77.5946, GETDATE(), 1),
+('CASE-892-A', 'Vehicle Theft Surge', 'Pattern of organized vehicle break-ins along Downtown area.', 'Vehicle Theft', 'High', 1, 12.9352, 77.6245, DATEADD(DAY, -2, GETDATE()), 1);
 
 INSERT INTO [Alerts] (Title, Message, Sector, Severity) VALUES
 ('Unusual increase in vehicle theft detected', 'Spike reported in Sector 4, Downtown area.', 'Sector 4, Downtown', 'High'),
