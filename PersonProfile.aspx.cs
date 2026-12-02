@@ -1,94 +1,110 @@
-﻿using System;
-using System.IO;
-using System.Web.UI;
+using System;
+using System.Linq;
+using System.Web.UI.WebControls;
+using Netra.DAL.Repositories;
+using Netra.Security;
 
 namespace Netra
 {
-    public partial class PersonProfile : Page
+    public partial class PersonProfile : BaseAuthenticatedPage
     {
+        protected int ActivePersonId => int.TryParse(hfPersonId.Value, out int pid) ? pid : 0;
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
-                string id = Request.QueryString["id"];
-                LoadPersonData(id);
+                var personRepo = new PersonRepository();
+                int targetId = int.TryParse(Request.QueryString["id"], out int qid) ? qid : 0;
+                var person = targetId > 0 ? personRepo.GetById(targetId) : null;
+                if (person == null)
+                {
+                    person = personRepo.GetFirstPerson();
+                }
+
+                if (person == null)
+                {
+                    Response.Redirect("~/PersonsDirectory.aspx", false);
+                    Context.ApplicationInstance.CompleteRequest();
+                    return;
+                }
+
+                hfPersonId.Value = person.PersonID.ToString();
+                LoadProfile(person.PersonID);
             }
         }
 
-        private void LoadPersonData(string personId)
+        private void LoadProfile(int personId)
         {
-            switch (personId)
+            var personRepo = new PersonRepository();
+            var caseRepo = new CaseRepository();
+            var p = personRepo.GetById(personId);
+            if (p == null) return;
+
+            lblPersonID.Text = p.PersonID.ToString();
+            lblFullName.Text = p.FullName;
+            lblPersonType.Text = $"RISK CLASSIFICATION: {(p.RiskLevel ?? "MEDIUM").ToUpperInvariant()}";
+            lblRiskBadge.Text = $"• {(p.RiskLevel ?? "MEDIUM").ToUpperInvariant()} RISK";
+            lblDOB.Text = p.DateOfBirth.HasValue ? p.DateOfBirth.Value.ToString("yyyy-MM-dd") : "Unknown";
+            lblNationalID.Text = string.IsNullOrWhiteSpace(p.NationalID) ? "Unrecorded" : p.NationalID;
+            lblAlias.Text = string.IsNullOrWhiteSpace(p.Alias) ? "None" : p.Alias;
+            lblGender.Text = string.IsNullOrWhiteSpace(p.Gender) ? "Unspecified" : p.Gender;
+            lblLocation.Text = string.IsNullOrWhiteSpace(p.LastKnownLocation) ? "Unknown" : p.LastKnownLocation;
+            lblNotes.Text = string.IsNullOrWhiteSpace(p.Notes) ? "No additional notes recorded." : p.Notes;
+
+            string photo = string.IsNullOrWhiteSpace(p.PhotoPath) ? "~/Images/Keval.jpeg" : (p.PhotoPath.StartsWith("~") ? p.PhotoPath : "~/" + p.PhotoPath.TrimStart('/'));
+            imgPersonPhoto.ImageUrl = photo;
+
+            rptLinkedCases.DataSource = personRepo.GetCasesForPerson(personId);
+            rptLinkedCases.DataBind();
+
+            rptAssociates.DataSource = personRepo.GetRelationshipsForPerson(personId);
+            rptAssociates.DataBind();
+
+            ddlLinkCase.Items.Clear();
+            foreach (var c in caseRepo.GetCases())
             {
-                case "101":
-                    lblFullName.Text = "Digvijaysinh Vaghela";
-                    lblPersonType.Text = "SUSPECT / HIGH RISK TARGET";
-                    lblPersonID.Text = "PR-883-902-11A";
-                    lblDOB.Text = "14-09-2002 (24 yrs)";
-                    lblNationalID.Text = "DXB - 99182";
-                    lblAlias.Text = "Vaghela / Sector 4 Contact";
-                    SetProfileImage("~/Images/Digvijay.jpeg");
-                    lblCase1ID.Text = "OP - 2023 - A9";
-                    lblCase1Desc.Text = "Industrial Security Subversion & Asset Hijack";
-                    lblCase2ID.Text = "CR - 2024 - 102";
-                    lblCase2Desc.Text = "Dubai Sector 4 Traffic Interception";
-                    break;
+                ddlLinkCase.Items.Add(new ListItem($"{c.CaseNumber} - {c.Title}", c.CaseID.ToString()));
+            }
 
-                case "102":
-                    lblFullName.Text = "Rohan Siddhpura";
-                    lblPersonType.Text = "PERSON OF INTEREST (POI)";
-                    lblPersonID.Text = "PR-UNK-442-998";
-                    lblDOB.Text = "22-03-2001 (25 yrs)";
-                    lblNationalID.Text = "DE - 772109";
-                    lblAlias.Text = "Alpha / Transit Node";
-                    SetProfileImage("~/Images/Rohan.jpeg");
-                    lblCase1ID.Text = "CS - 2023 - 08A";
-                    lblCase1Desc.Text = "International Data Relay Surveillance";
-                    lblCase2ID.Text = "CS - 2022 - 19B";
-                    lblCase2Desc.Text = "Encrypted Network Node Manipulation";
-                    break;
-
-                case "103":
-                    lblFullName.Text = "Meet Kotecha";
-                    lblPersonType.Text = "PERSON OF INTEREST / SYSTEM ARCHITECT";
-                    lblPersonID.Text = "PR-990-112-44C";
-                    lblDOB.Text = "05-11-2003 (23 yrs)";
-                    lblNationalID.Text = "IND - 442100";
-                    lblAlias.Text = "MK / Netra Core";
-                    SetProfileImage("~/Images/Meet.jpeg");
-                    lblCase1ID.Text = "NETRA - DEV - 01";
-                    lblCase1Desc.Text = "Neural Intelligence Unit Lead Engineer";
-                    lblCase2ID.Text = "OP - 2026 - SEC";
-                    lblCase2Desc.Text = "GIS Map & Analytics Subsystem Sync";
-                    break;
-
-                default: // Keval Goswami (id=1 or default)
-                    lblFullName.Text = "Keval Goswami";
-                    lblPersonType.Text = "SUSPECT / PERSON OF INTEREST";
-                    lblPersonID.Text = "PR-1042-89";
-                    lblDOB.Text = "06-06-2006 (20 yrs)";
-                    lblNationalID.Text = "X99 - 101";
-                    lblAlias.Text = "JD / Ghost";
-                    SetProfileImage("~/Images/Keval.jpeg");
-                    lblCase1ID.Text = "OP - 2023 - A9";
-                    lblCase1Desc.Text = "Financial Syndicate Subversion";
-                    lblCase2ID.Text = "OP - 2022 - C4";
-                    lblCase2Desc.Text = "Cross-Border Smuggling Ring";
-                    break;
+            ddlAssociatePerson.Items.Clear();
+            foreach (var other in personRepo.GetPersons().Where(x => x.PersonID != personId))
+            {
+                ddlAssociatePerson.Items.Add(new ListItem(other.FullName, other.PersonID.ToString()));
             }
         }
 
-        private void SetProfileImage(string virtualPath)
+        protected void btnLinkCase_Click(object sender, EventArgs e)
         {
-            string physicalPath = Server.MapPath(virtualPath);
-            if (File.Exists(physicalPath))
-            {
-                imgPersonPhoto.ImageUrl = ResolveClientUrl(virtualPath);
-            }
-            else
-            {
-                // Fallback to Meet.jpeg if specific file isn't found physically
-                imgPersonPhoto.ImageUrl = ResolveClientUrl("~/Images/Meet.jpeg");
-            }
+            if (ActivePersonId <= 0 || !int.TryParse(ddlLinkCase.SelectedValue, out int caseId)) return;
+            var repo = new PersonRepository();
+            repo.LinkPersonToCase(caseId, ActivePersonId, ddlCaseRole.SelectedValue);
+            AuditService.Log(CurrentUserId, "PERSON_CASE_LINKED", "Persons", $"Linked PersonID={ActivePersonId} to CaseID={caseId} as {ddlCaseRole.SelectedValue}.", Request);
+            LoadProfile(ActivePersonId);
+        }
+
+        protected void btnAddAssociate_Click(object sender, EventArgs e)
+        {
+            if (ActivePersonId <= 0 || !int.TryParse(ddlAssociatePerson.SelectedValue, out int otherId)) return;
+            string relType = string.IsNullOrWhiteSpace(txtRelationshipType.Text) ? "Associate" : txtRelationshipType.Text.Trim();
+            var repo = new PersonRepository();
+            repo.AddRelationship(ActivePersonId, otherId, relType, 0.75m, "Linked from Person Profile");
+            AuditService.Log(CurrentUserId, "RELATIONSHIP_ADDED", "Persons", $"Linked PersonID={ActivePersonId} and PersonID={otherId} ({relType}).", Request);
+            txtRelationshipType.Text = string.Empty;
+            LoadProfile(ActivePersonId);
+        }
+
+        protected int GetOtherPersonId(object p1Obj, object p2Obj)
+        {
+            int p1 = Convert.ToInt32(p1Obj);
+            int p2 = Convert.ToInt32(p2Obj);
+            return p1 == ActivePersonId ? p2 : p1;
+        }
+
+        protected string GetOtherPersonName(object p1Obj, object n1Obj, object n2Obj)
+        {
+            int p1 = Convert.ToInt32(p1Obj);
+            return p1 == ActivePersonId ? Convert.ToString(n2Obj) : Convert.ToString(n1Obj);
         }
     }
 }
