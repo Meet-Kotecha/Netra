@@ -1,21 +1,25 @@
-﻿using System;
+using System;
+using Netra.DAL.Repositories;
 
 namespace Netra
 {
     public partial class Site : System.Web.UI.MasterPage
     {
-        public string HeaderInitials { get; set; } = "MK";
+        public int UnreadAlertCount { get; private set; }
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (Session["UserInitials"] != null)
+            if (Session != null && Session["UserId"] != null)
             {
-                HeaderInitials = Session["UserInitials"].ToString();
-            }
-            else
-            {
-                Session["UserName"] = "Meet Kotecha";
-                Session["UserInitials"] = "MK";
+                try
+                {
+                    var alertRepo = new AlertRepository();
+                    UnreadAlertCount = alertRepo.GetUnreadCount();
+                }
+                catch
+                {
+                    UnreadAlertCount = 0;
+                }
             }
 
             SetActiveMenu();
@@ -25,7 +29,6 @@ namespace Netra
         {
             string rawPath = Request.Url.AbsolutePath.ToLower();
 
-            // Clear active status from all navigation items
             if (navDashboard != null) navDashboard.Attributes["class"] = "nav-item";
             if (navCrimeCases != null) navCrimeCases.Attributes["class"] = "nav-item";
             if (navCrimeMap != null) navCrimeMap.Attributes["class"] = "nav-item";
@@ -43,7 +46,6 @@ namespace Netra
             if (navAudit != null) navAudit.Attributes["class"] = "nav-item";
             if (navSettings != null) navSettings.Attributes["class"] = "nav-item";
 
-            // Route active-state matching
             if (rawPath.EndsWith("/") || rawPath.Contains("/default"))
             {
                 if (navDashboard != null) navDashboard.Attributes["class"] = "nav-item active";
@@ -104,7 +106,7 @@ namespace Netra
             {
                 if (navAudit != null) navAudit.Attributes["class"] = "nav-item active";
             }
-            else if (rawPath.Contains("/settings") || rawPath.Contains("/securitysettings") || rawPath.Contains("/notificationsettings"))
+            else if (rawPath.Contains("/settings") || rawPath.Contains("/securitysettings") || rawPath.Contains("/notificationsettings") || rawPath.Contains("/appearancesettings") || rawPath.Contains("/systempreferences"))
             {
                 if (navSettings != null) navSettings.Attributes["class"] = "nav-item active";
             }

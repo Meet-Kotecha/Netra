@@ -1,4 +1,4 @@
-﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="Netra.Site" %>
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="Netra.Site" %>
 
 <!DOCTYPE html>
 
@@ -310,16 +310,22 @@
             <header class="top-header">
                 <div class="header-title">NETRA</div>
                 <div class="header-controls">
-                    <div class="search-box">
+                    <div class="search-box" style="position:relative;">
                         <span class="search-icon">🔍</span>
-                        <input type="text" placeholder="Global Search..." />
+                        <input type="text" id="txtGlobalSearch" autocomplete="off" placeholder="Global Search (Cases, Persons)..." onkeydown="if(event.key==='Enter'){event.preventDefault();window.location.href='CrimeCases.aspx?q='+encodeURIComponent(this.value);}" oninput="netraGlobalSearch(this.value)" />
+                        <div id="globalSearchDropdown" style="display:none; position:absolute; top:38px; left:0; width:340px; background:#0b1320; border:1px solid #1e293b; border-radius:8px; box-shadow:0 12px 28px rgba(0,0,0,0.6); z-index:999; max-height:360px; overflow-y:auto; padding:8px;"></div>
                     </div>
                     <!-- Bell Icon routes directly to Alerts page -->
-                    <a href="Alerts.aspx" class="icon-btn" title="Real-Time Alerts">🔔</a>
+                    <a href="Alerts.aspx" class="icon-btn" title="Real-Time Alerts" style="position:relative;">
+                        🔔
+                        <% if (UnreadAlertCount > 0) { %>
+                        <span style="position:absolute; top:-6px; right:-8px; background:#ef4444; color:#fff; font-size:0.62rem; font-weight:800; border-radius:999px; padding:1px 5px; line-height:1.2;"><%: UnreadAlertCount %></span>
+                        <% } %>
+                    </a>
                     <!-- Shield Icon routes directly to Security Settings page -->
                     <a href="SecuritySettings.aspx" class="icon-btn" title="Security Settings">🛡️</a>
                     <div class="user-profile" onclick="window.location.href='Settings.aspx';">
-                        <div class="avatar" title="<%= Session["UserName"] != null ? Session["UserName"].ToString() : "Meet Kotecha" %>"><%= HeaderInitials %></div>
+                        <div class="avatar" title="<%: Session["UserName"] != null ? Session["UserName"].ToString() : "User" %>"><%: Session["UserInitials"] != null ? Session["UserInitials"].ToString() : "U" %></div>
                     </div>
                 </div>
             </header>
@@ -331,5 +337,57 @@
             </div>
         </div>
     </form>
+    <script>
+        (function () {
+            var searchTimer = null;
+            window.netraGlobalSearch = function (val) {
+                clearTimeout(searchTimer);
+                var box = document.getElementById('globalSearchDropdown');
+                if (!val || val.trim().length < 1) {
+                    box.style.display = 'none';
+                    return;
+                }
+                searchTimer = setTimeout(function () {
+                    fetch('GlobalSearchHandler.ashx?q=' + encodeURIComponent(val.trim()))
+                        .then(function (r) { return r.ok ? r.json() : null; })
+                        .then(function (data) {
+                            if (!data) return;
+                            var html = '';
+                            if (data.cases && data.cases.length) {
+                                html += '<div style="font-size:0.65rem;color:#64748b;font-weight:700;padding:4px 6px;">CRIME CASES</div>';
+                                data.cases.forEach(function (c) {
+                                    html += '<a href="' + c.url + '" style="display:block;padding:6px 8px;color:#f8fafc;text-decoration:none;border-radius:4px;font-size:0.78rem;">' +
+                                        '<strong style="color:#00d2ff;">' + escapeHtml(c.caseNumber) + '</strong> — ' + escapeHtml(c.title) +
+                                        ' <span style="color:#94a3b8;font-size:0.68rem;">[' + escapeHtml(c.severity) + ']</span></a>';
+                                });
+                            }
+                            if (data.persons && data.persons.length) {
+                                html += '<div style="font-size:0.65rem;color:#64748b;font-weight:700;padding:6px 6px 4px;">PERSONS</div>';
+                                data.persons.forEach(function (p) {
+                                    html += '<a href="' + p.url + '" style="display:block;padding:6px 8px;color:#f8fafc;text-decoration:none;border-radius:4px;font-size:0.78rem;">' +
+                                        '👤 <strong>' + escapeHtml(p.fullName) + '</strong>' + (p.alias ? ' (' + escapeHtml(p.alias) + ')' : '') +
+                                        ' <span style="color:#f59e0b;font-size:0.68rem;">[' + escapeHtml(p.riskLevel || '') + ']</span></a>';
+                                });
+                            }
+                            if (!html) {
+                                html = '<div style="padding:8px;color:#64748b;font-size:0.78rem;">No matching cases or persons found.</div>';
+                            }
+                            box.innerHTML = html;
+                            box.style.display = 'block';
+                        })
+                        .catch(function () { box.style.display = 'none'; });
+                }, 200);
+            };
+            function escapeHtml(s) {
+                return String(s || '').replace(/[&<>"']/g, function (c) {
+                    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+                });
+            }
+            document.addEventListener('click', function (e) {
+                var box = document.getElementById('globalSearchDropdown');
+                if (box && !e.target.closest('.search-box')) box.style.display = 'none';
+            });
+        })();
+    </script>
 </body>
 </html>
