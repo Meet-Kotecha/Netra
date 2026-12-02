@@ -1,205 +1,69 @@
-﻿<%@ Page Title="Settings" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Settings.aspx.cs" Inherits="Netra.Settings" %>
+<%@ Page Title="Settings" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Settings.aspx.cs" Inherits="Netra.Settings" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <style>
-        .page-title {
-            font-size: 1.4rem;
-            font-weight: 800;
-            color: #ffffff;
-            margin-bottom: 4px;
-        }
-
-        .settings-container {
-            display: grid;
-            grid-template-columns: 240px 1fr;
-            gap: 20px;
-            margin-top: 20px;
-        }
-
-        .glass-panel {
-            background-color: #0b1320;
-            border: 1px solid #1e293b;
-            border-radius: 8px;
-            padding: 20px;
-        }
-
-        .nav-list {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .nav-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 10px 14px;
-            border-radius: 6px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            color: #64748b;
-            text-decoration: none;
-            transition: all 0.2s ease;
-            cursor: pointer;
-        }
-
-        .nav-item:hover, .nav-item.active {
-            background-color: #070d18;
-            color: #00d2ff;
-            border-left: 3px solid #00d2ff;
-        }
-
-        .logout-btn-link {
-            background: none;
-            border: none;
-            width: 100%;
-            text-align: left;
-            color: #f87171;
-            margin-top: 12px;
-            border-top: 1px solid #1e293b;
-            padding: 14px 14px 10px 14px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .logout-btn-link:hover {
-            background-color: rgba(239, 68, 68, 0.1);
-            color: #ef4444;
-        }
-
-        .profile-header {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            margin-bottom: 24px;
-        }
-
-        .profile-avatar {
-            width: 72px;
-            height: 72px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid #00d2ff;
-        }
-
-        .btn-cyan {
-            background-color: #00d2ff;
-            color: #070d18;
-            border: none;
-            padding: 9px 18px;
-            border-radius: 6px;
-            font-size: 0.8rem;
-            font-weight: 800;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .btn-cyan:hover {
-            box-shadow: 0 0 12px rgba(0, 210, 255, 0.4);
-        }
-
-        .btn-outline {
-            background-color: #0b1320;
-            border: 1px solid #1e293b;
-            color: #cbd5e1;
-            padding: 9px 16px;
-            border-radius: 6px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .form-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
-            margin-bottom: 20px;
-        }
-
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .form-label {
-            font-size: 0.62rem;
-            font-weight: 800;
-            color: #64748b;
-            text-transform: uppercase;
-        }
-
-        .form-input {
-            background-color: #070d18;
-            border: 1px solid #1e293b;
-            border-radius: 6px;
-            padding: 9px 12px;
-            color: #ffffff;
-            font-size: 0.8rem;
-            outline: none;
-        }
+        .page-title { font-size: 1.4rem; font-weight: 800; color: #ffffff; }
+        .settings-container { display: grid; grid-template-columns: 240px 1fr; gap: 20px; margin-top: 18px; }
+        .glass-panel { background-color: #0b1320; border: 1px solid #1e293b; border-radius: 8px; padding: 20px; }
+        .sub-nav-link { display: block; padding: 10px 12px; border-radius: 6px; color: #94a3b8; text-decoration: none; font-size: 0.82rem; font-weight: 600; margin-bottom: 4px; }
+        .sub-nav-link.active, .sub-nav-link:hover { background: #12283e; color: #00d2ff; }
+        .logout-btn-link { width: 100%; text-align: left; background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.35); color: #f87171; padding: 10px 12px; border-radius: 6px; font-size: 0.82rem; font-weight: 700; cursor: pointer; margin-top: 12px; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+        .form-group { display: flex; flex-direction: column; gap: 6px; }
+        .form-label { font-size: 0.65rem; font-weight: 800; color: #64748b; text-transform: uppercase; }
+        .form-input { background: #070d18; border: 1px solid #1e293b; border-radius: 6px; padding: 9px 12px; color: #ffffff; font-size: 0.82rem; outline: none; }
+        .btn-cyan { background: #00d2ff; color: #070d18; border: none; padding: 9px 18px; border-radius: 6px; font-size: 0.82rem; font-weight: 800; cursor: pointer; }
+        .asp-val-msg { color: #f87171; font-size: 0.72rem; }
+        @media (max-width: 900px) { .settings-container, .form-grid { grid-template-columns: 1fr; } }
     </style>
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
-    <div class="page-title">Settings</div>
-    <div style="font-size:0.75rem; color:#64748b;">Manage your account, preferences, and profile settings.</div>
+    <div class="page-title">Account &amp; Platform Settings</div>
+    <div style="font-size:0.76rem; color:#64748b;">Manage your SQL Server user profile, security credentials, notifications, and preferences.</div>
 
     <div class="settings-container">
-        <!-- Sidebar Navigation -->
         <div class="glass-panel">
-            <div class="nav-list">
-                <div class="nav-item active">👤 Profile</div>
-                <div class="nav-item">🛡 Security</div>
-                <div class="nav-item">🔔 Notifications</div>
-                <div class="nav-item">🎨 Appearance</div>
-                <asp:Button ID="btnLogout" runat="server" Text="🚪 Session Logout" CssClass="logout-btn-link" OnClick="btnLogout_Click" OnClientClick="return confirm('Are you sure you want to log out?');" />
-            </div>
+            <a href="Settings.aspx" class="sub-nav-link active">👤 Profile</a>
+            <a href="SecuritySettings.aspx" class="sub-nav-link">🛡️ Security &amp; Sessions</a>
+            <a href="NotificationSettings.aspx" class="sub-nav-link">🔔 Notifications</a>
+            <a href="AppearanceSettings.aspx" class="sub-nav-link">🎨 Appearance</a>
+            <a href="SystemPreferences.aspx" class="sub-nav-link">⚙️ System Preferences</a>
+            <asp:Button ID="btnLogout" runat="server" Text="🚪 Terminate Session &amp; Logout" CssClass="logout-btn-link" OnClick="btnLogout_Click" CausesValidation="false" />
         </div>
 
-        <!-- Settings Content Body -->
         <div class="glass-panel">
-            <div style="font-size:0.95rem; font-weight:800; color:#fff; margin-bottom:16px;">👤 Profile Information</div>
+            <div style="font-size:1rem; font-weight:800; color:#fff; margin-bottom:14px;">👤 Profile Information</div>
 
-            <asp:Label ID="lblStatusMessage" runat="server" ForeColor="#10b981" Font-Bold="true" Font-Size="Small" Visible="false" Style="display:block; margin-bottom:12px;"></asp:Label>
-
-            <div class="profile-header">
-                <img src="Images/Meet.jpeg" class="profile-avatar" alt="Meet Kotecha" onerror="this.onerror=null; this.src='Images/Meet.jpeg';" />
-                <div>
-                    <div style="font-size:0.8rem; font-weight:800; color:#fff;">Profile Picture</div>
-                    <div style="font-size:0.7rem; color:#64748b; margin-bottom:8px;">JPG, PNG or GIF. Max size 2MB.</div>
-                    <div style="display:flex; gap:8px;">
-                        <button type="button" class="btn-cyan" style="padding:6px 12px; font-size:0.72rem;">Upload New</button>
-                        <button type="button" class="btn-outline" style="padding:6px 12px; font-size:0.72rem;">Remove</button>
-                    </div>
-                </div>
-            </div>
+            <asp:Label ID="lblStatusMessage" runat="server" Visible="false" style="display:block; margin-bottom:14px; padding:10px 14px; border-radius:6px; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.35); color:#34d399; font-size:0.8rem; font-weight:600;" />
 
             <div class="form-grid">
                 <div class="form-group">
                     <label class="form-label">FULL NAME</label>
-                    <asp:TextBox ID="txtFullName" runat="server" CssClass="form-input"></asp:TextBox>
+                    <asp:TextBox ID="txtFullName" runat="server" CssClass="form-input" />
+                    <asp:RequiredFieldValidator ID="rfvFullName" runat="server" ControlToValidate="txtFullName" ErrorMessage="Full Name is required." CssClass="asp-val-msg" Display="Dynamic" ValidationGroup="SettingsGroup" />
                 </div>
+
                 <div class="form-group">
                     <label class="form-label">EMAIL ADDRESS</label>
-                    <asp:TextBox ID="txtEmailAddress" runat="server" CssClass="form-input"></asp:TextBox>
+                    <asp:TextBox ID="txtEmailAddress" runat="server" CssClass="form-input" />
+                    <asp:RequiredFieldValidator ID="rfvEmail" runat="server" ControlToValidate="txtEmailAddress" ErrorMessage="Email Address is required." CssClass="asp-val-msg" Display="Dynamic" ValidationGroup="SettingsGroup" />
+                    <asp:RegularExpressionValidator ID="revEmail" runat="server" ControlToValidate="txtEmailAddress" ValidationExpression="^[\w-\.]+@([\w-]+\.)+[\w-]{2,8}$" ErrorMessage="Enter a valid email address." CssClass="asp-val-msg" Display="Dynamic" ValidationGroup="SettingsGroup" />
                 </div>
+
                 <div class="form-group">
-                    <label class="form-label">ROLE</label>
-                    <input type="text" class="form-input" value="Intelligence Analyst" readonly />
+                    <label class="form-label">ASSIGNED ROLE</label>
+                    <asp:TextBox ID="txtRole" runat="server" CssClass="form-input" ReadOnly="true" style="color:#00d2ff; font-weight:700;" />
                 </div>
+
                 <div class="form-group">
                     <label class="form-label">DEPARTMENT</label>
-                    <input type="text" class="form-input" value="Crime Intelligence Unit" readonly />
+                    <asp:TextBox ID="txtDepartment" runat="server" CssClass="form-input" />
                 </div>
             </div>
 
-            <div style="display:flex; justify-content:flex-end; gap:10px; border-top:1px solid #1e293b; padding-top:16px;">
-                <asp:Button ID="btnSaveChanges" runat="server" Text="💾 Save Changes" CssClass="btn-cyan" OnClick="btnSaveChanges_Click" />
+            <div style="display:flex; justify-content:flex-end; border-top:1px solid #1e293b; padding-top:14px;">
+                <asp:Button ID="btnSaveChanges" runat="server" Text="💾 Save Profile to Database" CssClass="btn-cyan" OnClick="btnSaveChanges_Click" ValidationGroup="SettingsGroup" />
             </div>
         </div>
     </div>

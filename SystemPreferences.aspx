@@ -1,4 +1,4 @@
-﻿<%@ Page Title="System Preferences" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="SystemPreferences.aspx.cs" Inherits="Netra.SystemPreferences" %>
+<%@ Page Title="System Preferences" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="SystemPreferences.aspx.cs" Inherits="Netra.SystemPreferences" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <style>
@@ -253,9 +253,11 @@
 
     <hr class="footer-divider" />
 
+    <asp:Label ID="lblStatus" runat="server" Visible="false" style="display:block; margin-bottom:14px; padding:10px 14px; border-radius:6px; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.35); color:#34d399; font-size:0.78rem; font-weight:700;" />
+
     <!-- Action Buttons -->
     <div class="footer-action-bar">
         <button type="button" class="btn-cancel-outline" onclick="window.location.href='Settings.aspx';">Cancel</button>
-        <button type="button" class="btn-save-cyan" onclick="alert('✅ System preferences saved successfully.');">Save System Preferences</button>
+        <asp:Button ID="btnSavePreferences" runat="server" CssClass="btn-save-cyan" Text="Save System Preferences" OnClick="btnSavePreferences_Click" />
     </div>
 </asp:Content>
